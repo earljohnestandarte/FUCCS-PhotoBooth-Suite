@@ -1,0 +1,13 @@
+{
+  "name": "fuccs-photobooth-suite",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "node dev-runner.js"
+  },
+  "devDependencies": {
+    "concurrently": "^8.0.0",
+    "internal-ip": "^7.0.0",
+    "open": "^8.4.0"
+  }
+}
