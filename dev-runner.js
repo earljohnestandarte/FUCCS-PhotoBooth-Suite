@@ -90,13 +90,13 @@ async function updateEnvFile(envPath, ip, apiPort, envKey) {
 
 async function generateLandingPage(outPath, ip, apiPort) {
   try {
-    const webappUrl = `https://${ip}:5173`;
+    const webappUrl = `https://${ip}:5173/gallery`;
     const webposUrl = `http://${ip}:3000`;
     const apiUrl = `https://${ip}:${apiPort}`;
 
     // SVG icons for visual polish
     const iconExternal = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>`;
-    const iconCamera = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>`;
+    const iconGallery = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`;
     const iconCreditCard = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>`;
 
     const html = `<!doctype html>
@@ -312,9 +312,9 @@ async function generateLandingPage(outPath, ip, apiPort) {
     <div class="grid">
       <div class="card">
         <div class="card-icon">
-          ${iconCamera}
+          ${iconGallery}
         </div>
-        <p class="title">Capture Station</p>
+        <p class="title">Gallery Station</p>
         <p class="desc">The main photo capture interface with animated backgrounds and filter processing.</p>
         <a class="btn btn-primary" href="${webappUrl}" target="_blank">
           Launch App ${iconExternal}
