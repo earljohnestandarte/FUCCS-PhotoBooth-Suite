@@ -1,0 +1,198 @@
+/* Countdown Timer Styles */
+
+.countdown-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.countdown-container {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.countdown-text {
+  position: absolute;
+  top: -60px;
+  font-size: 2rem;
+  font-weight: 600;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.countdown-number {
+  font-size: 10rem;
+  font-weight: 700;
+  color: white;
+  text-shadow: 
+    0 0 40px rgba(79, 70, 229, 0.8),
+    0 0 60px rgba(167, 139, 250, 0.6),
+    0 2px 10px rgba(0, 0, 0, 0.5);
+  z-index: 2;
+  font-family: 'Arial Black', sans-serif;
+  background: linear-gradient(135deg, #ffffff 0%, #e0e0e0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.countdown-capture-text {
+  font-size: 3rem;
+  font-weight: 700;
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  text-shadow: 
+    0 0 40px rgba(79, 70, 229, 0.8),
+    0 0 60px rgba(167, 139, 250, 0.6),
+    0 2px 10px rgba(0, 0, 0, 0.5);
+  background: linear-gradient(135deg, #4F46E5 0%, #A78BFA 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.countdown-ring {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.countdown-ring-bg {
+  stroke: rgba(255, 255, 255, 0.1);
+}
+
+.countdown-ring-progress {
+  stroke: url(#countdown-gradient);
+  stroke-linecap: round;
+}
+
+/* Add gradient definition to body */
+.countdown-ring::before {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.countdown-ring defs {
+  position: absolute;
+}
+
+/* Define gradient in CSS */
+@property --countdown-gradient-start {
+  syntax: '<color>';
+  initial-value: #4F46E5;
+  inherits: false;
+}
+
+@property --countdown-gradient-end {
+  syntax: '<color>';
+  initial-value: #A78BFA;
+  inherits: false;
+}
+
+.countdown-ring-progress {
+  stroke: #A78BFA;
+  filter: drop-shadow(0 0 10px rgba(167, 139, 250, 0.5));
+}
+
+.countdown-cancel {
+  position: absolute;
+  bottom: -80px;
+  padding: 12px 32px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.countdown-cancel:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.camera-flash {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: white;
+  z-index: 10000;
+  pointer-events: none;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .countdown-container {
+    width: 250px;
+    height: 250px;
+  }
+
+  .countdown-text {
+    font-size: 1.5rem;
+    top: -50px;
+  }
+
+  .countdown-number {
+    font-size: 7rem;
+  }
+
+  .countdown-capture-text {
+    font-size: 2.5rem;
+  }
+
+  .countdown-cancel {
+    bottom: -60px;
+    padding: 10px 24px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .countdown-container {
+    width: 200px;
+    height: 200px;
+  }
+
+  .countdown-text {
+    font-size: 1.2rem;
+    top: -40px;
+  }
+
+  .countdown-number {
+    font-size: 5rem;
+  }
+
+  .countdown-capture-text {
+    font-size: 2rem;
+  }
+}

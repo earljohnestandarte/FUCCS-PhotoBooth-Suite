@@ -1,0 +1,38 @@
+# ===================================
+# 📦 Node.js
+# ===================================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+package-lock.json
+
+# ===================================
+# 📸 Uploads & Generated Files
+# ===================================
+uploads/
+gifs/
+temp/
+dist/
+build/
+coverage/
+ssl_certs/
+
+# ===================================
+# 🪵 Logs
+# ===================================
+logs/
+*.log
+*.out
+*.err
+
+# ===================================
+# 💻 OS / Editor Files
+# ===================================
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/

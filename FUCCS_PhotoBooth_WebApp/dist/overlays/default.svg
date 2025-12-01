@@ -1,0 +1,52 @@
+<svg width="1280" height="720" viewBox="0 0 1280 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Decorative Border Frame -->
+  <defs>
+    <linearGradient id="borderGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#800000;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#FFD700;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#800000;stop-opacity:1" />
+    </linearGradient>
+    <pattern id="pattern" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+      <circle cx="20" cy="20" r="2" fill="#FFD700" opacity="0.3"/>
+    </pattern>
+  </defs>
+  
+  <!-- Outer frame -->
+  <rect x="0" y="0" width="1280" height="720" fill="none" stroke="url(#borderGradient)" stroke-width="8"/>
+  
+  <!-- Top banner -->
+  <rect x="0" y="0" width="1280" height="80" fill="#800000" opacity="0.9"/>
+  <rect x="0" y="0" width="1280" height="80" fill="url(#pattern)"/>
+  
+  <!-- Bottom banner -->
+  <rect x="0" y="640" width="1280" height="80" fill="#800000" opacity="0.9"/>
+  <rect x="0" y="640" width="1280" height="80" fill="url(#pattern)"/>
+  
+  <!-- Left decorative border -->
+  <rect x="0" y="80" width="80" height="560" fill="#800000" opacity="0.3"/>
+  
+  <!-- Right decorative border -->
+  <rect x="1200" y="80" width="80" height="560" fill="#800000" opacity="0.3"/>
+  
+  <!-- Corner decorations -->
+  <circle cx="80" cy="80" r="40" fill="#FFD700" opacity="0.5"/>
+  <circle cx="1200" cy="80" r="40" fill="#FFD700" opacity="0.5"/>
+  <circle cx="80" cy="640" r="40" fill="#FFD700" opacity="0.5"/>
+  <circle cx="1200" cy="640" r="40" fill="#FFD700" opacity="0.5"/>
+  
+  <!-- Top text -->
+  <text x="640" y="45" font-family="Arial, sans-serif" font-size="32" font-weight="bold" text-anchor="middle" fill="#FFD700">
+    KASADYAAN FESTIVAL 2025
+  </text>
+  
+  <!-- Bottom text -->
+  <text x="640" y="685" font-family="Arial, sans-serif" font-size="24" text-anchor="middle" fill="#FFD700">
+    Foundation University
+  </text>
+  
+  <!-- Decorative elements -->
+  <path d="M 100,60 L 120,40 L 140,60" stroke="#FFD700" stroke-width="2" fill="none"/>
+  <path d="M 1140,60 L 1160,40 L 1180,60" stroke="#FFD700" stroke-width="2" fill="none"/>
+  <path d="M 100,660 L 120,680 L 140,660" stroke="#FFD700" stroke-width="2" fill="none"/>
+  <path d="M 1140,660 L 1160,680 L 1180,660" stroke="#FFD700" stroke-width="2" fill="none"/>
+</svg>

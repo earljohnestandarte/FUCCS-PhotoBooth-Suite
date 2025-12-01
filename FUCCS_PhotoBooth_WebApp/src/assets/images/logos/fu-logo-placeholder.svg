@@ -1,0 +1,31 @@
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Foundation University Logo Placeholder -->
+  <defs>
+    <linearGradient id="fuGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#800000;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FFD700;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background Circle -->
+  <circle cx="100" cy="100" r="95" fill="#800000"/>
+  <circle cx="100" cy="100" r="85" fill="#FFFFFF"/>
+  
+  <!-- FU Letters -->
+  <g fill="#800000" font-family="Arial, sans-serif" font-weight="bold">
+    <!-- F -->
+    <text x="60" y="120" font-size="72">F</text>
+    <!-- U -->
+    <text x="110" y="120" font-size="72">U</text>
+  </g>
+  
+  <!-- Bottom Text -->
+  <text x="100" y="160" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#800000">
+    FOUNDATION UNIVERSITY
+  </text>
+  
+  <!-- Year -->
+  <text x="100" y="175" font-family="Arial, sans-serif" font-size="10" text-anchor="middle" fill="#FFD700">
+    EST. 1949
+  </text>
+</svg>

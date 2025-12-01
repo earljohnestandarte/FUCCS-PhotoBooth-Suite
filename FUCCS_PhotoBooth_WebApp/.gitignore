@@ -1,0 +1,32 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
+
+# testing
+/coverage
+
+# production
+/build
+
+# misc
+.DS_Store
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+package-lock.json
+
+# captured photos (development only)
+/public/images/captured/*
+!/public/images/captured/.gitkeep
+
+# user-uploaded overlays (keep samples only)
+/public/overlays/*.png
+/public/overlays/*.jpg
+!/public/overlays/default.svg
+!/public/overlays/simple.svg
+!/public/overlays/README.md
