@@ -4,6 +4,8 @@ import { io } from "../app.js";
 const BASE_URL = process.env.BASE_URL || "http://localhost:8080";
 import { getLocalIpAddress } from "../utils/network.js";
 
+const publicUrl = process.env.PUBLIC_URL || null;
+
 // 1️ Create a new order
 export const createOrder = async (req, res) => {
   try {
@@ -233,8 +235,8 @@ export const getDownloadPage = async (req, res) => {
     // However, if we want to show the share URL on the page itself, we might need it.
     // For now, we just use baseUrl for the image sources which is correct (relative to the server).
 
-    const photoUrl = `${baseUrl}/uploads/${order.photo_file}`;
-    const gifUrl = order.gif_file ? `${baseUrl}/gifs/${order.gif_file}` : null;
+    const photoUrl = `${publicUrl}/uploads/${order.photo_file}`;
+    const gifUrl = order.gif_file ? `${publicUrl}/gifs/${order.gif_file}` : null;
 
     const html = `
       <!DOCTYPE html>

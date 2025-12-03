@@ -110,7 +110,7 @@ const PhotoDetailModal: React.FC<PhotoDetailModalProps> = ({
                     <h4>Share This Photo</h4>
                   </div>
                   <QRCodeSVG
-                    value={`${window.location.origin}${selectedPhoto.file_url}`}
+                    value={`${selectedPhoto.upload_url}`}
                     size={120}
                     level="M"
                     includeMargin={true}

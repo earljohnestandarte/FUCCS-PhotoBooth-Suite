@@ -201,7 +201,7 @@ const PhotoComposer = forwardRef<HTMLCanvasElement, PhotoComposerProps>(({
           ? '/src/assets/images/ui/kasadyaan-2025-colored.png'
           : kasadyaanIconPath;
         const logo = await loadSVG(logoPath);
-
+ 
         // Calculate logo dimensions maintaining aspect ratio
         const logoAspect = logo.width / logo.height;
         const slotAspect = logoSlot.width / logoSlot.height;

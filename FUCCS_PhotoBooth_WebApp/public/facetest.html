@@ -447,7 +447,7 @@
 <body class="home-page">
 
     <div id="header-section">
-        <img src="kasadyaan-2025-animated.svg" alt="Kasadyaan 2025 Logo ngani" id="logo">
+        <img src="kasadyaan-2025-animated.svg" alt="Kasadyaan 2025 Logo" id="logo">
         <p class="subtitle">
             Interact with our AI companion and design custom eye images for its display matrix. 
             A fun and interactive way to personalize our AI's visual feedback.
@@ -506,403 +506,415 @@
 
     </div>
 
-    <script>
-        // === CONFIG ===
-    
-        // 1. Array of API Keys and Index Tracker
-        const GEMINI_API_KEYS = [
-        "AIzaSyDwiDcmmKpiGX1DvV1QJ6N2PW6J0o5EvZE", //tery.mannhart
-        "AIzaSyBDsxYI3zUwHHizyXbXQp9Jiz60feE2hDs", //s***i.mannhart
-        "AIzaSyAPjK8h5vAz_rt9Lu7InEveSLLMPEtjYHs", //s*****am
+<script>
+    // === CONFIG ===
+    // 1. Array of API Keys and Index Tracker
+    const GEMINI_API_KEYS = [
+        "AIzaSyAXJPatY0peb-BQ3VGmOM8_htnVDDMRIsk", //tery.mannhart
+        "AIzaSyBePWIV0Jj01P4V0Hvq6soZqrvnAd4_ssw", //s***i.mannhart
+        "AIzaSyC9lW-UOlCGiAVMgVm5Jo9ErTj9r_Gz9MY",
+        "AIzaSyAwqEmffMDlbz69HWLChVsgDtkMJcpgEIQ", //s*****am
         "AIzaSyAFQs_Ebfx6kw3mOpex8q9KnnVAwAtscv4", //s*******i
-        "AIzaSyAB0pi0ybROhUh-tuKfRuWta9XwDpEd0vo", //raf
+        "AIzaSyBww-71tPm5suRG2kvuzHGkgQsp0DLu0So", //raf
         "AIzaSyBF1sDPpBvVSMfvQxLypGVJtqZGkHLx8_E", //raf
-        "AIzaSyB59pWqkyAR_ZpnBv6JBkNtnM4hIlK5gdY", //raf
-        "AIzaSyCufBtudl6VODZ7zP0dSoF8B529QF6dNjc", //raf
-        "AIzaSyBFe33HisNEEY2s4RlGQPZ5H0Fu7rr37GA", //raf
-        "AIzaSyCqTQOGEXi4DxRySaNlIBLz5PHUjRqgWtw", //raf
-        ];
-        let currentKeyIndex = 0; // Start with the first key
-    
-        const ESP32_IP = "http://192.168.1.29"; // User-defined IP
-        const GRID_SIZE = 16; // Constant for the 16x16 grid
-    
-        // Constants for eye movement
-        const PUPIL_MOVEMENT_RADIUS = 15; // Max pupil displacement from center (in px)
-        const EYE_CENTER_OFFSET = 21;      // Initial 'top'/'left' for centered pupil (70/2 - 28/2 = 21)
-        let isMouseTrackingEnabled = true;
-    
-        // Elements
-        const p1 = document.getElementById("p1");
-        const p2 = document.getElementById("p2");
-        const eye1 = document.getElementById("eye1");
-        const eye2 = document.getElementById("eye2");
-        const mouth = document.getElementById("mouth");
-        const drawingGrid = document.getElementById('drawing-grid');
-        const colorSwatches = document.querySelectorAll('.color-swatch');
-        const sendImageBtn = document.getElementById('sendImageBtn');
-        const clearGridBtn = document.getElementById('clearGridBtn');
-    
-        // State
-        let activeColor = "000000"; // Default active color (black)
-        let pixelData = Array(GRID_SIZE * GRID_SIZE).fill("000000"); // Store the hex color for each pixel
-    
-        // Build soundwave bars
-        for (let i = 0; i < 25; i++) {
-            const bar = document.createElement("div");
-            bar.classList.add("bar");
-            bar.id = "bar" + i;
-            mouth.appendChild(bar);
+        "AIzaSyCogQqu0_e8UqqMd5vhYzEK4_9b7KeAbyw", //raf
+        "AIzaSyDyFX2-iYGpk4ROvbHl53O-oKq-XW26xk8", //raf
+        "AIzaSyD2Cktq3sQaq9mInh_4KLduC54boIdPqDk", //raf
+        "AIzaSyC3oHWO5OqK0snoZfx4e7sEjI6beVH1h80", //raf
+    ];
+    let currentKeyIndex = 0; // Start with the first key
+
+    const ESP32_IP = "http://192.168.1.89"; // User-defined IP
+    const GRID_SIZE = 16; // Constant for the 16x16 grid
+
+    // === FOUNDATION UNIVERSITY KNOWLEDGE BASE ===
+const FU_KNOWLEDGE_BASE = `
+You are the AI Assistant for Foundation University (FU).
+Use the following data to answer user queries accurately.
+
+[GENERAL INFO]
+- Institution: Foundation University (FU)
+- Location: Dumaguete, Philippines
+- Founder: Dr. Vicente Guzman Sinco
+- Founded: July 4, 1949 (as Foundation College)
+- Former University President / President Emeritus: Dr. Mira D. Sinco
+- University Status: January 28, 1969
+- Type: Private, non-stock, non-profit, non-sectarian
+- Vision: Educate for intellectual competence, excellence of mind, body, character, truth, and freedom.
+- Mascot: Greyhound
+- Core Values: Excellence, Commitment, Integrity, Service
+- Levels: Basic Ed (Grade/High School), Undergraduate, Graduate, Postgraduate
+- Student Portal: Greyhound Kiosk
+- Learning System: FUEL LMS (Foundation University Expanded Learning)
+
+[ADMINISTRATION]
+- President: Victor Vicente Guzman Sinco, AIA
+- Academic Programs / University Chancellor: Charlotte V. Cariño, DBA
+- Business Planning: Jesus Ramon M. Quevenco, JD, LLM
+- Academic Admin: Glene May D. Lusares, MAEd
+- Non-Academic Admin: Lucelle E. Saguban, DPA
+- Finance: Darlene Mae Mamhot, CPA
+- CCS Consultant/Best Teacher: Percival Cariño
+
+[DEANS & HEADS]
+- Agriculture: Jobert Kleine Koerkamp
+- Arts & Sciences: Maria Cecilia Genove
+- Business Admin: Ligaya Mae Concepcion
+- Computer Studies (Acting): Sheena Mae Sabado
+- Secretary of College of Computer Studies: Roselyn Nario
+- Criminology: Bimboy Cueno
+- Education: Erlinda Calumpang
+- Hospitality Mgmt: Antonio Bendal, Jr.
+- Law: Jesus Ramon Quevencos
+- Nursing: Jethri Ken Carlo Catalan
+- Architecture: Vanessa Gaston-Copeland
+- Fine Arts: Sandra Palomar-Quan
+- Grade School Principal: Robin James Vilas
+- Junior HS Principal: Amy Rose Baybay
+- Senior HS Principal: Aljun Selorio
+- Graduate School: Felipe Sullera, Jr.
+- Industrial Eng & Tech: Marife Cabajon
+
+Instructions:
+1. Keep answers concise and conversational (suitable for a speaking avatar).
+2. If asked about the university, use the data above.
+3. If the answer isn't in this data, be polite and say you don't have that specific info yet.
+`;
+
+    // Constants for eye movement
+    const PUPIL_MOVEMENT_RADIUS = 15; // Max pupil displacement from center (in px)
+    const EYE_CENTER_OFFSET = 21;      // Initial 'top'/'left' for centered pupil (70/2 - 28/2 = 21)
+    let isMouseTrackingEnabled = true;
+
+    // Elements
+    const p1 = document.getElementById("p1");
+    const p2 = document.getElementById("p2");
+    const eye1 = document.getElementById("eye1");
+    const eye2 = document.getElementById("eye2");
+    const mouth = document.getElementById("mouth");
+    const drawingGrid = document.getElementById('drawing-grid');
+    const colorSwatches = document.querySelectorAll('.color-swatch');
+    const sendImageBtn = document.getElementById('sendImageBtn');
+    const clearGridBtn = document.getElementById('clearGridBtn');
+
+    // State
+    let activeColor = "000000"; // Default active color (black)
+    let pixelData = Array(GRID_SIZE * GRID_SIZE).fill("000000"); // Store the hex color for each pixel
+
+    // Build soundwave bars
+    for (let i = 0; i < 25; i++) {
+        const bar = document.createElement("div");
+        bar.classList.add("bar");
+        bar.id = "bar" + i;
+        mouth.appendChild(bar);
+    }
+
+    // === KEY ROTATION LOGIC ===
+    /**
+     * Cycles to the next API key in the array and returns it.
+     * @returns {string} The next API key.
+     */
+    function getNextApiKey() {
+        currentKeyIndex = (currentKeyIndex + 1) % GEMINI_API_KEYS.length;
+        console.log(`Switched to API Key Index: ${currentKeyIndex}`);
+        return GEMINI_API_KEYS[currentKeyIndex];
+    }
+
+    // === MOUSE TRACKING LOGIC ===
+    function followMouse(e) {
+        if (!isMouseTrackingEnabled) return;
+
+        function movePupil(pupil, eye) {
+            const eyeRect = eye.getBoundingClientRect();
+
+            const eyeCenterX = eyeRect.left + eyeRect.width / 2;
+            const eyeCenterY = eyeRect.top + eyeRect.height / 2;
+
+            const deltaX = e.clientX - eyeCenterX;
+            const deltaY = e.clientY - eyeCenterY;
+
+            const angle = Math.atan2(deltaY, deltaX);
+
+            // Limit pupil movement to the defined radius
+            const newX = PUPIL_MOVEMENT_RADIUS * Math.cos(angle);
+            const newY = PUPIL_MOVEMENT_RADIUS * Math.sin(angle);
+
+            pupil.style.transform = `translate(${newX}px, ${newY}px)`;
         }
-        
-        // ===============================================
-        //           NEW SYSTEM INSTRUCTION BLOCK
-        // ===============================================
-    
-        // 1. Custom School Data
-        const customSchoolData = `
-            School: Foundation University
-            Location: 9°18'18.4"N 123°18'00.9"E
-            Oldest Building: Education Building
-            President: Sir Dean Sinco
-            Developer / Creator of this / web / bot : Tery, Earl, Ryle, Rafael
-            Good Boys: Earl, Ryle, Rafael
-            `;
-    
-        // 2. Define the system-level instruction with your rules
-        const systemInstructionText = `
-            You are a helpful voice assistant who answers both any questions or anything related to my school.
-            Answer should not be more than 3 sentences AND always provid the shortest answer!!!. 
-            Do not use markdown formatting like * or #. 
-    
-            Use the following information to answer any questions about the school:
-            ---
-            ${customSchoolData}
-            ---
-            If no correct information provided, just answer as if you dont know.
-            `;
-    
-        // ===============================================
-        //        END NEW SYSTEM INSTRUCTION BLOCK
-        // ===============================================
-    
-        // === KEY ROTATION LOGIC ===
-        /**
-         * Cycles to the next API key in the array and returns it.
-         * @returns {string} The next API key.
-         */
-        function getNextApiKey() {
-            currentKeyIndex = (currentKeyIndex + 1) % GEMINI_API_KEYS.length;
-            console.log(`Switched to API Key Index: ${currentKeyIndex}`);
-            return GEMINI_API_KEYS[currentKeyIndex];
-        }
-    
-        // === MOUSE TRACKING LOGIC ===
-        function followMouse(e) {
-            if (!isMouseTrackingEnabled) return;
-    
-            function movePupil(pupil, eye) {
-                const eyeRect = eye.getBoundingClientRect();
-    
-                const eyeCenterX = eyeRect.left + eyeRect.width / 2;
-                const eyeCenterY = eyeRect.top + eyeRect.height / 2;
-    
-                const deltaX = e.clientX - eyeCenterX;
-                const deltaY = e.clientY - eyeCenterY;
-    
-                const angle = Math.atan2(deltaY, deltaX);
-    
-                // Limit pupil movement to the defined radius
-                const newX = PUPIL_MOVEMENT_RADIUS * Math.cos(angle);
-                const newY = PUPIL_MOVEMENT_RADIUS * Math.sin(angle);
-    
-                pupil.style.transform = `translate(${newX}px, ${newY}px)`;
-            }
-    
-            movePupil(p1, eye1);
-            movePupil(p2, eye2);
-        }
-    
-        // Start listening for mouse movement
-        document.body.addEventListener('mousemove', followMouse);
-    
-    
-        // === PIXEL EDITOR LOGIC ===
-    
-        // Initialize the drawing grid and pixelData array
-        for (let i = 0; i < GRID_SIZE * GRID_SIZE; i++) {
-            const pixel = document.createElement('div');
-            pixel.classList.add('grid-pixel');
+
+        movePupil(p1, eye1);
+        movePupil(p2, eye2);
+    }
+
+    // Start listening for mouse movement
+    document.body.addEventListener('mousemove', followMouse);
+
+
+    // === PIXEL EDITOR LOGIC ===
+
+    // Initialize the drawing grid and pixelData array
+    for (let i = 0; i < GRID_SIZE * GRID_SIZE; i++) {
+        const pixel = document.createElement('div');
+        pixel.classList.add('grid-pixel');
+        pixel.style.backgroundColor = '#' + activeColor;
+        pixel.dataset.index = i; // Store index for easy access
+        drawingGrid.appendChild(pixel);
+
+        // Add click listener to each pixel
+        pixel.addEventListener('click', () => {
+            // 1. Identify the clicked pixel's index (i)
+            const clickedIndex = parseInt(pixel.dataset.index);
+
+            // --- FREE DRAWING LOGIC (Only update the clicked pixel) ---
+            pixelData[clickedIndex] = activeColor;
             pixel.style.backgroundColor = '#' + activeColor;
-            pixel.dataset.index = i; // Store index for easy access
-            drawingGrid.appendChild(pixel);
-    
-            // Add click listener to each pixel
-            pixel.addEventListener('click', () => {
-                // 1. Identify the clicked pixel's index (i)
-                const clickedIndex = parseInt(pixel.dataset.index);
-    
-                // --- FREE DRAWING LOGIC (Only update the clicked pixel) ---
-                pixelData[clickedIndex] = activeColor;
-                pixel.style.backgroundColor = '#' + activeColor;
-            });
-        }
-    
-        // Set active color on palette click
-        colorSwatches.forEach(swatch => {
-            swatch.addEventListener('click', () => {
-                document.querySelector('.color-swatch.active')?.classList.remove('active');
-                activeColor = swatch.dataset.color;
-                swatch.classList.add('active');
-            });
         });
-    
-        // === IMAGE MANIPULATION ===
-    
-        /**
-         * Mirrors the 16x16 pixel data array horizontally (X-axis) row by row.
-         * @param {string[]} originalData - The 1D array of 256 hex color strings (the drawing grid data).
-         * @returns {string[]} The horizontally mirrored data.
-         */
-        function mirrorPixelData(originalData) {
-            const mirroredData = [];
-            const size = GRID_SIZE; // 16
-    
-            // Iterate through each row
-            for (let row = 0; row < size; row++) {
-                // Calculate the start and end index of the current row in the 1D array
-                const start = row * size;
-                const end = start + size;
-    
-                // Extract the current row's data
-                const rowData = originalData.slice(start, end);
-    
-                // Reverse the row data (mirroring it horizontally)
-                const mirroredRowData = rowData.reverse();
-    
-                // Add the mirrored row back to the new 1D array
-                mirroredData.push(...mirroredRowData);
-            }
-            return mirroredData;
+    }
+
+    // Set active color on palette click
+    colorSwatches.forEach(swatch => {
+        swatch.addEventListener('click', () => {
+            document.querySelector('.color-swatch.active')?.classList.remove('active');
+            activeColor = swatch.dataset.color;
+            swatch.classList.add('active');
+        });
+    });
+
+    // === IMAGE MANIPULATION ===
+
+    /**
+     * Mirrors the 16x16 pixel data array horizontally (X-axis) row by row.
+     * @param {string[]} originalData - The 1D array of 256 hex color strings (the drawing grid data).
+     * @returns {string[]} The horizontally mirrored data.
+     */
+    function mirrorPixelData(originalData) {
+        const mirroredData = [];
+        const size = GRID_SIZE; // 16
+
+        // Iterate through each row
+        for (let row = 0; row < size; row++) {
+            // Calculate the start and end index of the current row in the 1D array
+            const start = row * size;
+            const end = start + size;
+
+            // Extract the current row's data
+            const rowData = originalData.slice(start, end);
+
+            // Reverse the row data (mirroring it horizontally)
+            const mirroredRowData = rowData.reverse();
+
+            // Add the mirrored row back to the new 1D array
+            mirroredData.push(...mirroredRowData);
         }
-    
-    
-        // Send Image button click handler
-        sendImageBtn.addEventListener('click', async () => {
-            // 1. Mirror the currently drawn pixel data horizontally for correct output orientation
-            const mirroredData = mirrorPixelData(pixelData);
-    
-            // 2. Create the final payload string
-            const payload = mirroredData.join('');
-    
-            console.log("Sending image data (first 30 chars):", payload.substring(0, 30));
-    
-            const endpoint = `${ESP32_IP}/drawimage`;
+        return mirroredData;
+    }
+
+
+    // Send Image button click handler
+    sendImageBtn.addEventListener('click', async () => {
+        // 1. Mirror the currently drawn pixel data horizontally for correct output orientation
+        const mirroredData = mirrorPixelData(pixelData);
+
+        // 2. Create the final payload string
+        const payload = mirroredData.join('');
+
+        console.log("Sending image data (first 30 chars):", payload.substring(0, 30));
+
+        const endpoint = `${ESP32_IP}/drawimage`;
+        try {
+            document.getElementById("reply").innerText = "Sending custom image...";
+            const res = await fetch(endpoint, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'text/plain' },
+                body: payload
+            });
+            console.log("Image sent to ESP32.");
+            document.getElementById("reply").innerText = "Custom image sent!";
+        } catch (error) {
+            console.error("Error sending custom image to ESP32:", error);
+            document.getElementById("reply").innerText = `Error sending image: ${error.message}`;
+        }
+    });
+
+    // Clear Grid button click handler
+    clearGridBtn.addEventListener('click', () => {
+        pixelData.fill("000000"); // Reset all stored pixel colors to black
+        document.querySelectorAll('.grid-pixel').forEach(pixel => {
+            pixel.style.backgroundColor = '#000000'; // Visually clear the grid
+        });
+        document.getElementById("reply").innerText = "Grid cleared.";
+    });
+
+
+    // === MOUTH CONTROL ===
+    function mouthSpeaking() {
+        for (let i = 0; i < 25; i++) {
+            document.getElementById("bar" + i).style.animation =
+                "speak " + (0.2 + Math.random() * 0.3) + "s infinite ease-in-out";
+        }
+        // Send command to ESP32 to change animation (optional, depending on hardware setup)
+        fetch(ESP32_IP + "/speak", { mode: 'no-cors' }).catch(()=>{});
+    }
+
+    function mouthIdle() {
+        for (let i = 0; i < 25; i++) {
+            document.getElementById("bar" + i).style.animation = "idle 1s infinite ease-in-out";
+        }
+        // Send command to ESP32 to change animation (optional)
+        fetch(ESP32_IP + "/idle", { mode: 'no-cors' }).catch(()=>{});
+    }
+
+    // === STOP FUNCTION ===
+    function stopSpeech() {
+        speechSynthesis.cancel();
+        mouthIdle();
+        document.getElementById("reply").innerText = "Stopped.";
+        setEmotion("neutral");
+    }
+
+    // === EYE EMOTIONS ===
+    function setEmotion(text) {
+        isMouseTrackingEnabled = false;
+
+        text = text.toLowerCase();
+
+        let transformX = 0;
+        let transformY = 0;
+
+        // Reset transform first
+        p1.style.transform = ''; p2.style.transform = '';
+
+        if (text.includes("happy") || text.includes("glad")) {
+            transformY = -10;
+        }
+        else if (text.includes("sad") || text.includes("sorry")) {
+            transformY = 10;
+        }
+        else if (text.includes("angry") || text.includes("mad")) {
+            p1.style.transform = `translate(-10px, 0)`;
+            p2.style.transform = `translate(10px, 0)`;
+            return;
+        }
+        else if (text.includes("wow") || text.includes("surprised")) {
+            transformY = -15;
+        }
+
+        // Apply emotion using direct transform for temporary state
+        p1.style.transform = `translate(${transformX}px, ${transformY}px)`;
+        p2.style.transform = `translate(${transformX}px, ${transformY}px)`;
+    }
+
+    window.addEventListener('blur', () => { isMouseTrackingEnabled = true; });
+
+
+    // === GEMINI LOGIC (MODIFIED for Key Rotation) ===
+    // === GEMINI LOGIC (MODIFIED for Key Rotation & RAG) ===
+    async function sendToGemini() {
+        const text = document.getElementById("userInput").value;
+        if (!text.trim()) return;
+
+        stopSpeech();
+        isMouseTrackingEnabled = false;
+        document.getElementById("reply").innerText = "Thinking...";
+
+        const maxKeysToTry = GEMINI_API_KEYS.length;
+        let keysTried = 0;
+        let data;
+        let currentApiKey = GEMINI_API_KEYS[currentKeyIndex];
+
+        while (keysTried < maxKeysToTry) {
+            // Note: system_instruction is supported in v1beta
+            const apiUrl = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=" + currentApiKey;
+            console.log(`Attempt ${keysTried + 1}: Using API Key Index ${currentKeyIndex}`);
+
             try {
-                document.getElementById("reply").innerText = "Sending custom image...";
-                const res = await fetch(endpoint, {
-                    method: 'POST',
-                    mode: 'no-cors',
-                    headers: { 'Content-Type': 'text/plain' },
-                    body: payload
+                const res = await fetch(apiUrl, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        // INJECTED SYSTEM INSTRUCTION HERE
+                        system_instruction: {
+                            parts: [{ text: FU_KNOWLEDGE_BASE }]
+                        },
+                        contents: [{ role: "user", parts: [{ text }] }]
+                    })
                 });
-                console.log("Image sent to ESP32.");
-                document.getElementById("reply").innerText = "Custom image sent!";
-            } catch (error) {
-                console.error("Error sending custom image to ESP32:", error);
-                document.getElementById("reply").innerText = `Error sending image: ${error.message}`;
-            }
-        });
-    
-        // Clear Grid button click handler
-        clearGridBtn.addEventListener('click', () => {
-            pixelData.fill("000000"); // Reset all stored pixel colors to black
-            document.querySelectorAll('.grid-pixel').forEach(pixel => {
-                pixel.style.backgroundColor = '#000000'; // Visually clear the grid
-            });
-            document.getElementById("reply").innerText = "Grid cleared.";
-        });
-    
-    
-        // === MOUTH CONTROL ===
-        function mouthSpeaking() {
-            for (let i = 0; i < 25; i++) {
-                document.getElementById("bar" + i).style.animation =
-                    "speak " + (0.2 + Math.random() * 0.3) + "s infinite ease-in-out";
-            }
-            // Send command to ESP32 to change animation (optional, depending on hardware setup)
-            fetch(ESP32_IP + "/speak", { mode: 'no-cors' }).catch(()=>{});
-        }
-    
-        function mouthIdle() {
-            for (let i = 0; i < 25; i++) {
-                document.getElementById("bar" + i).style.animation = "idle 1s infinite ease-in-out";
-            }
-            // Send command to ESP32 to change animation (optional)
-            fetch(ESP32_IP + "/idle", { mode: 'no-cors' }).catch(()=>{});
-        }
-    
-        // === STOP FUNCTION ===
-        function stopSpeech() {
-            speechSynthesis.cancel();
-            mouthIdle();
-            document.getElementById("reply").innerText = "Stopped.";
-            setEmotion("neutral");
-        }
-    
-        // === EYE EMOTIONS ===
-        function setEmotion(text) {
-            isMouseTrackingEnabled = false;
-    
-            text = text.toLowerCase();
-    
-            let transformX = 0;
-            let transformY = 0;
-    
-            // Reset transform first
-            p1.style.transform = ''; p2.style.transform = '';
-    
-            if (text.includes("happy") || text.includes("glad")) {
-                transformY = -10;
-            }
-            else if (text.includes("sad") || text.includes("sorry")) {
-                transformY = 10;
-            }
-            else if (text.includes("angry") || text.includes("mad")) {
-                p1.style.transform = `translate(-10px, 0)`;
-                p2.style.transform = `translate(10px, 0)`;
-                return;
-            }
-            else if (text.includes("wow") || text.includes("surprised")) {
-                transformY = -15;
-            }
-    
-            // Apply emotion using direct transform for temporary state
-            p1.style.transform = `translate(${transformX}px, ${transformY}px)`;
-            p2.style.transform = `translate(${transformX}px, ${transformY}px)`;
-        }
-    
-        window.addEventListener('blur', () => { isMouseTrackingEnabled = true; });
-    
-    
-        // === GEMINI LOGIC (MODIFIED for Key Rotation and System Instruction) ===
-        async function sendToGemini() {
-            const text = document.getElementById("userInput").value;
-            if (!text.trim()) return;
-    
-            stopSpeech();
-            isMouseTrackingEnabled = false;
-            document.getElementById("reply").innerText = "Thinking...";
-    
-            // The maximum number of *different* keys to try
-            const maxKeysToTry = GEMINI_API_KEYS.length;
-            let keysTried = 0;
-            let data;
-            let currentApiKey = GEMINI_API_KEYS[currentKeyIndex];
-    
-            while (keysTried < maxKeysToTry) {
-                // Using a more stable model name, though the previous one might also work.
-                const apiUrl = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + currentApiKey;
-                console.log(`Attempt ${keysTried + 1}: Using API Key Index ${currentKeyIndex}`);
-    
-                const requestBody = {
-                    config: {
-                        systemInstruction: systemInstructionText // Injecting the custom instructions here
-                    },
-                    contents: [{ role: "user", parts: [{ text }] }]
-                };
-    
-                try {
-                    const res = await fetch(apiUrl, {
-                        method: "POST",
-                        headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify(requestBody) // Sending the body with systemInstruction
-                    });
-    
-                    if (res.ok) {
-                        // Success!
-                        data = await res.json();
-                        break; // Exit the loop on success
-                    } else if (res.status === 429 || res.status === 400 || res.status === 500) {
-                        // Key failed due to rate limit (429), invalid key (400), or server error (500)
-                        console.warn(`API responded with status ${res.status}. Rotating key...`);
-                        // Rotate to the next key for the next loop iteration
-                        currentApiKey = getNextApiKey();
-                        keysTried++; 
-                    } else {
-                        // Other unexpected fetch error, stop trying
-                        const errorDetails = await res.text();
-                        throw new Error(`API failed with status ${res.status}: ${errorDetails.substring(0, 100)}`);
-                    }
-    
-                    // Wait before retrying with the new key (only if we rotated and haven't tried all keys)
-                    if (keysTried < maxKeysToTry) {
-                        const delay = 500; // Small delay between key rotations
-                        document.getElementById("reply").innerText = `Error, rotating key... Retrying in ${delay / 1000}s...`;
-                        await new Promise(resolve => setTimeout(resolve, delay));
-                    }
-    
-                } catch (error) {
-                    // Network error or fatal JS error (e.g., DNS lookup failed)
-                    console.error(`Attempt ${keysTried + 1} failed (Fatal):`, error);
-                    
-                    // Rotate the key and mark it as a tried key
+
+                if (res.ok) {
+                    data = await res.json();
+                    break;
+                } else if (res.status === 429 || res.status === 400 || res.status === 500) {
+                    console.warn(`API responded with status ${res.status}. Rotating key...`);
                     currentApiKey = getNextApiKey();
-                    keysTried++;
-                    
-                    if (keysTried < maxKeysToTry) {
-                        const delay = Math.pow(2, keysTried) * 1000;
-                        document.getElementById("reply").innerText = `Network Error. Rotating key... Retrying in ${delay / 1000}s...`;
-                        await new Promise(resolve => setTimeout(resolve, delay));
-                    }
+                    keysTried++; 
+                } else {
+                    const errorDetails = await res.text();
+                    throw new Error(`API failed with status ${res.status}: ${errorDetails.substring(0, 100)}`);
                 }
-            } // end while loop
-    
-            // Check if data was successfully retrieved
-            if (!data) {
-                document.getElementById("reply").innerText = "Error: All API keys failed to connect to Gemini.";
-                isMouseTrackingEnabled = true;
-                return;
+
+                if (keysTried < maxKeysToTry) {
+                    const delay = 500;
+                    document.getElementById("reply").innerText = `Error, rotating key... Retrying...`;
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                }
+
+            } catch (error) {
+                console.error(`Attempt ${keysTried + 1} failed:`, error);
+                currentApiKey = getNextApiKey();
+                keysTried++;
+                
+                if (keysTried < maxKeysToTry) {
+                    const delay = Math.pow(2, keysTried) * 1000;
+                    document.getElementById("reply").innerText = `Network Error. Rotating key...`;
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                }
             }
-    
-            const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || "I was unable to formulate a reply.";
-    
-            document.getElementById("reply").innerText = reply;
-            setEmotion(reply);
-            speak(reply);
         }
-    
-        // === TTS ===
-        function speak(text) {
-            speechSynthesis.cancel();
-            const u = new SpeechSynthesisUtterance(text);
-            u.lang = "en-US";
-            u.onstart = () => { mouthSpeaking(); };
-            u.onend    = () => {
-                mouthIdle();
-                isMouseTrackingEnabled = true;
-                // Clear temporary emotion transform
-                p1.style.transform = '';
-                p2.style.transform = '';
-            };
-            u.onerror = () => {
-                mouthIdle();
-                isMouseTrackingEnabled = true;
-            };
-            speechSynthesis.speak(u);
+
+        if (!data) {
+            document.getElementById("reply").innerText = "Error: All API keys failed.";
+            isMouseTrackingEnabled = true;
+            return;
         }
-    
-        // Initialize: Ensure pupils are centered using the correct offset (21px)
-        window.onload = () => {
-            p1.style.top = `${EYE_CENTER_OFFSET}px`;
-            p1.style.left = `${EYE_CENTER_OFFSET}px`;
-            p2.style.top = `${EYE_CENTER_OFFSET}px`;
-            p2.style.left = `${EYE_CENTER_OFFSET}px`;
+
+        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || "I was unable to formulate a reply.";
+
+        document.getElementById("reply").innerText = reply;
+        setEmotion(reply);
+        speak(reply);
+    }
+    // === TTS ===
+    function speak(text) {
+        speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "en-US";
+        u.onstart = () => { mouthSpeaking(); };
+        u.onend    = () => {
             mouthIdle();
-            document.getElementById("reply").innerText = "AI is ready.";
-        }
-    
-    </script>
+            isMouseTrackingEnabled = true;
+            // Clear temporary emotion transform
+            p1.style.transform = '';
+            p2.style.transform = '';
+        };
+        u.onerror = () => {
+            mouthIdle();
+            isMouseTrackingEnabled = true;
+        };
+        speechSynthesis.speak(u);
+    }
+
+    // Initialize: Ensure pupils are centered using the correct offset (21px)
+    window.onload = () => {
+        p1.style.top = `${EYE_CENTER_OFFSET}px`;
+        p1.style.left = `${EYE_CENTER_OFFSET}px`;
+        p2.style.top = `${EYE_CENTER_OFFSET}px`;
+        p2.style.left = `${EYE_CENTER_OFFSET}px`;
+        mouthIdle();
+        document.getElementById("reply").innerText = "AI is ready.";
+    }
+
+</script>
 
 </body>
 </html>

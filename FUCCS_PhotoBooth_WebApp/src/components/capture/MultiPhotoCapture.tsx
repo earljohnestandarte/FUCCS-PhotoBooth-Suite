@@ -46,7 +46,7 @@ const MultiPhotoCapture: React.FC<MultiPhotoCaptureProps> = ({
   },
   boothId,
   templateName,
-  layoutTemplate = 'standard',
+  layoutTemplate = templateName,
 }) => {
   const navigate = useNavigate();
   const webcamRef = useRef<Webcam>(null);
@@ -573,6 +573,7 @@ const MultiPhotoCapture: React.FC<MultiPhotoCaptureProps> = ({
         overlayPath={layout.overlayPath}
         pricePerStrip={25}
         gifBlob={gifBlob}
+        layoutTemplate={layoutTemplate}
       />
 
       <div ref={bottomRef} style={{ height: 1, width: '100%' }} />

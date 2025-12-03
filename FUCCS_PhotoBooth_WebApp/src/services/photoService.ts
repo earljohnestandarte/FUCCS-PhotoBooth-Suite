@@ -8,6 +8,7 @@ export interface Photo {
   file_name: string;
   created_at: string;
   file_url: string;
+  upload_url: string;
 }
 
 export interface PhotosResponse {

@@ -7,6 +7,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const BASE_URL = process.env.BASE_URL || "http://localhost:8080";
+const PUBLIC_URL = process.env.PUBLIC_URL || "http://localhost:8080/uploads";
 
 export const uploadPhoto = async (req, res) => {
   try {
@@ -116,6 +117,7 @@ export const getPhotosByTemplate = async (req, res) => {
     const data = rows.map((photo) => ({
       ...photo,
       file_url: `${BASE_URL}/uploads/${photo.file_name}`,
+      upload_url: PUBLIC_URL + `/${photo.file_name}`,
     }));
 
     res.json({

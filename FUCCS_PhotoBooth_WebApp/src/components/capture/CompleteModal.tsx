@@ -20,6 +20,7 @@ interface CompleteModalProps {
   overlayPath?: string;
   pricePerStrip?: number;
   gifBlob?: Blob | null;
+  layoutTemplate?: string;
 }
 
 const CompleteModal: React.FC<CompleteModalProps> = ({
@@ -32,6 +33,7 @@ const CompleteModal: React.FC<CompleteModalProps> = ({
   overlayPath,
   pricePerStrip = 25,
   gifBlob,
+  layoutTemplate = 'standard'
 }) => {
   const [isProcessing, setIsProcessing] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -159,6 +161,7 @@ const CompleteModal: React.FC<CompleteModalProps> = ({
                       layout={layout}
                       photos={photos}
                       overlayPath={overlayPath}
+                      layoutTemplate={layoutTemplate}
                     />
                   </div>
                 </div>

@@ -88,9 +88,11 @@ async function updateEnvFile(envPath, ip, apiPort, envKey) {
   }
 }
 
+// Note: Assumed imports like fsPromises and path are available in the full script context.
+
 async function generateLandingPage(outPath, ip, apiPort) {
   try {
-    const webappUrl = `https://${ip}:5173/gallery`;
+    const webappUrl = `https://${ip}:5173`;
     const webposUrl = `http://${ip}:3000`;
     const apiUrl = `https://${ip}:${apiPort}`;
 
@@ -98,6 +100,11 @@ async function generateLandingPage(outPath, ip, apiPort) {
     const iconExternal = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>`;
     const iconGallery = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`;
     const iconCreditCard = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>`;
+    // New Capture (Camera) Icon
+    const iconCapture = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>`;
+    // New Optimus (Robot/Headset) Icon
+    const iconRobot = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 0-4 4v.7a3 3 0 0 1-.3 1.3l-2.4 4c-.7 1.2.6 2.5 1.8 1.8l4-2.4c.6-.3 1.3-.3 1.8 0l4 2.4c1.2.7 2.5-.6 1.8-1.8l-2.4-4a3 3 0 0 1-.3-1.3V6a4 4 0 0 0-4-4z"/><path d="M12 17v4m-2 0h4"/></svg>`;
+
 
     const html = `<!doctype html>
 <html lang="en">
@@ -316,7 +323,27 @@ async function generateLandingPage(outPath, ip, apiPort) {
         </div>
         <p class="title">Gallery Station</p>
         <p class="desc">The main photo capture interface with animated backgrounds and filter processing.</p>
-        <a class="btn btn-primary" href="${webappUrl}" target="_blank">
+        <a class="btn btn-primary" href="${webappUrl}/gallery" target="_blank">
+          Launch App ${iconExternal}
+        </a>
+      </div>
+      <div class="card">
+        <div class="card-icon">
+          ${iconCapture}
+        </div>
+        <p class="title">Capture Station</p>
+        <p class="desc">The main photo capture interface with animated backgrounds and filter processing.</p>
+        <a class="btn btn-primary" href="${webappUrl}/capture" target="_blank">
+          Launch App ${iconExternal}
+        </a>
+      </div>
+      <div class="card">
+        <div class="card-icon">
+          ${iconRobot}
+        </div>
+        <p class="title">Optimus</p>
+        <p class="desc">The main photo capture interface with animated backgrounds and filter processing.</p>
+        <a class="btn btn-primary" href="${webappUrl}/facetest.html" target="_blank">
           Launch App ${iconExternal}
         </a>
       </div>

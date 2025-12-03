@@ -111,6 +111,7 @@ const DisplayGallery: React.FC = () => {
     socket.on("newPhoto: updated", (newPhoto) => {
       console.log("Realtime new photo received:", newPhoto);
       fetchPhotos();
+      GridView();
 
       
       console.log("mana fetch boss")

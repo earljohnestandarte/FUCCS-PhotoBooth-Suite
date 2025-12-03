@@ -9,5 +9,8 @@
     "concurrently": "^8.0.0",
     "internal-ip": "^7.0.0",
     "open": "^8.4.0"
+  },
+  "dependencies": {
+    "@ngrok/ngrok": "^1.6.0"
   }
 }
